@@ -1,74 +1,43 @@
 # Josh Leach - Digital Resume
 
-This is a fully responsive digital resume built using HTML, CSS, and JavaScript. It showcases professional experience, skills, qualifications, and a gallery of work, providing a modern and interactive online CV.
+A responsive digital resume built with plain HTML, CSS and JavaScript. No frameworks or build step.
 
 ## Features
 
-- Responsive Layout: Adapts to different screen sizes for mobile and desktop viewing.
+- Tabs for CV, Qualifications, Projects and Gallery (the tab is kept in the URL, e.g. `#projects`)
+- Dark/light theme toggle, remembered between visits
+- "Download PDF" button using the browser's Save as PDF with a print stylesheet that prints only the CV
+- Projects cards generated from a list in `script.js`
+- Responsive gallery grid and downloadable certificates
+- Hover/focus tooltips for extra context
 
-- Tabbed Navigation: Switch easily between CV, Qualifications, and Showreel/Gallery sections.
+## Project structure
 
-- Tooltip Support: Hover over key phrases for additional context and explanations.
-
-- Gallery Grid: Automatically displays images in a responsive grid layout.
-
-- Video Support: Embed showreel or other media using a responsive iframe container.
-
-- Downloadable Certificates: Easily link to professional qualifications and certificates for download.
-
-## Project Structure
-digital-resume/
-│
-├─ index.html          # Main HTML file containing all tabs and content
-├─ style.css           # Internal CSS (can be moved externally)
-├─ script.js           # Tab switching logic (currently inline in HTML)
-├─ gallery/
-│   ├─ Rope_Access_Training.jpg
-│   ├─ Event_Rigging.jpg
-│   ├─ BAFTAs_2026_01.jpg
-│   ├─ BAFTAs_2026_02.jpg
-│   ├─ Lighting_Technician.jpg
-│   └─ Switzerland.jpg
-├─ certificates/
-│   ├─ forklift_d1.pdf
-│   ├─ forklift_b1.pdf
-│   ├─ irata_lvl_1.pdf
-│   └─ Dante_Level_3_-_3rd_Edition.pdf
+```
+Digital-Resume/
+├─ index.html       # Page content for all tabs
+├─ style.css        # Themes, layout, print styles
+├─ script.js        # Tabs, theme toggle, print button, projects list
+├─ gallery/         # Photos shown in the Gallery tab
+├─ certificates/    # PDFs linked from the Qualifications tab
+├─ quals_todo.csv   # Qualifications still to find or complete
 └─ README.md
+```
 
-## How to Use
+## Usage
 
-Open locally:
-Open index.html in any modern web browser.
+Open `index.html` in a browser, or host the repo with GitHub Pages
+(Settings -> Pages -> Deploy from branch -> `main` / root).
 
-## Navigation:
+## Editing
 
-Click on the tabs at the top (CV, Qualifications, Showreel & Gallery) to switch between sections.
-
-Hover over phrases with tooltips to get additional explanations.
-
-## Gallery:
-
-Add images to the gallery folder and they will display automatically in the grid.
-
-## Certificates:
-
-Place PDF certificates in the certificates folder.
-
-Link to them using <a href="certificates/filename.pdf" download> in the Qualifications tab.
-
-## Customization
-
-Styling: Modify the <style> section in index.html or move to a separate style.css file.
-
-Tabs: Add/remove tabs by updating .tabs buttons and corresponding div.tab-content sections.
-
-Tooltip: Wrap text in <span class="tooltip">...</span> with nested <span class="tooltiptext">...</span> for hover hints.
-
-## Dependencies
-
-Pure HTML, CSS, and vanilla JavaScript – no external frameworks required.
+- **Jobs, skills, education:** edit the matching section in `index.html`.
+- **Certificates:** add the PDF to `certificates/`, then copy an existing `<li>` in the Qualifications tab.
+- **Gallery:** add the image to `gallery/` and add an `<img>` to the Gallery tab. File names are
+  case-sensitive on GitHub Pages, so match them exactly.
+- **Projects:** add an entry to the `projects` array at the top of `script.js`.
+- **Colours:** change the CSS variables at the top of `style.css`.
 
 ## License
 
-See License File for more details.
+See the LICENSE file.
