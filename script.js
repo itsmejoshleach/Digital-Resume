@@ -12,7 +12,7 @@ const projects = [
         name: "EasyJobToolSuite & BarcodeManager",
         description: "Internal app for work that creates barcodes and items for our rental system.",
         tags: ["Internal tool"],
-        link: "https://github.com/itsmejoshleach/Easyjob-Tool-Suite"
+        link: ""
     },
     {
         name: "UnifiDeviceRebooter",
